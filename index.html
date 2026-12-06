@@ -8,533 +8,348 @@
   <meta property="og:title" content="Daniel Brightman, mechatronics and robotics engineer">
   <meta property="og:description" content="Robots, instruments, and the electronics inside them.">
   <meta property="og:type" content="website">
-  <meta name="color-scheme" content="light dark">
+  <meta property="og:image" content="https://dbrightman.github.io/unibots_robot_front.JPG">
+  <meta name="color-scheme" content="light">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&display=swap" rel="stylesheet">
 
   <!--
-    IMAGES: make a folder called "images" next to this file and add photos
-    using the file names you see below (search for "images/").
-    Any image that is missing is hidden automatically, so nothing looks broken.
+    PICTURES: all photos live in the same folder as this file.
+    Two projects have no photos yet. Add braille_display.jpg, braille_pcb.jpg,
+    and dispenser.jpg next to this file and they appear automatically.
+    A missing image is hidden, so nothing ever looks broken.
   -->
 
   <style>
     :root {
-      --paper: #EDEFF2;
-      --plate: #F9FAFB;
-      --ink: #1C2633;
-      --muted: #586272;
-      --rule: #C5CCD5;
+      --paper: #FFFFFF;
+      --ink: #262626;
+      --muted: #757575;
+      --rule: #ECECEC;
+      --tile: #F6F6F6;
       --accent: #2447C9;
-      --accent-ink: #FFFFFF;
-      --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
-      --body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-      --gutter: clamp(1.25rem, 5vw, 3rem);
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --paper: #141A23;
-        --plate: #1B2330;
-        --ink: #E7EBF1;
-        --muted: #A0AABA;
-        --rule: #2C3745;
-        --accent: #8CA6FF;
-        --accent-ink: #0E1420;
-      }
+      --font: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+      --gutter: clamp(1.25rem, 5vw, 3.5rem);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
     html { -webkit-text-size-adjust: 100%; }
     @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
     body {
       margin: 0;
       background: var(--paper);
       color: var(--ink);
-      font-family: var(--body);
-      font-size: 1.0625rem;
-      line-height: 1.6;
+      font-family: var(--font);
+      font-weight: 350;
+      font-size: 1rem;
+      line-height: 1.7;
+      letter-spacing: .005em;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
     a { color: inherit; }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-    .wrap { max-width: 68rem; margin-inline: auto; padding-inline: var(--gutter); }
+    .wrap { max-width: 72rem; margin-inline: auto; padding-inline: var(--gutter); }
 
     .skip {
       position: absolute; left: -999px; top: 0;
-      background: var(--accent); color: var(--accent-ink);
-      padding: .6rem 1rem; z-index: 10;
+      background: var(--ink); color: #fff; padding: .6rem 1rem; z-index: 10;
     }
     .skip:focus { left: 0; }
 
     /* ---------- Header ---------- */
-    .site-head { padding-block: 1.5rem; }
-    .site-head nav { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
-    .site-head a { text-decoration: none; color: var(--muted); font-size: .95rem; }
-    .site-head a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .3em; }
-
-    /* ---------- Hero ---------- */
-    .hero {
-      display: grid;
-      gap: 3rem;
+    .site-head {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-      padding-block: clamp(2.5rem, 8vw, 6rem) clamp(3rem, 8vw, 6rem);
+      gap: 1rem 2rem;
+      flex-wrap: wrap;
+      padding-block: 1.75rem;
     }
-    @media (min-width: 56rem) {
-      .hero { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
-    }
-    .hero h1 {
-      font-family: var(--display);
-      font-weight: 800;
-      font-size: clamp(3rem, 9vw, 6rem);
-      line-height: .95;
-      letter-spacing: -.025em;
-      margin: 0 0 1.5rem;
-    }
-    .hero h1 span { display: block; }
-    .lede {
-      font-size: clamp(1.15rem, 2.2vw, 1.4rem);
-      line-height: 1.45;
-      max-width: 30em;
-      margin: 0 0 2rem;
-    }
-    .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
-    .btn {
-      display: inline-block;
-      padding: .75rem 1.25rem;
-      border-radius: 6px;
-      border: 1.5px solid var(--accent);
-      background: var(--accent);
-      color: var(--accent-ink);
-      font-weight: 600;
-      text-decoration: none;
-    }
-    .btn:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-    .btn.line { background: transparent; color: var(--ink); border-color: var(--rule); }
-    .btn.line:hover { border-color: var(--ink); background: transparent; color: var(--ink); }
-
-    /* Braille initials: the one memorable element */
-    .braille { margin: 0; justify-self: start; }
-    @media (min-width: 56rem) { .braille { justify-self: center; } }
-    .cells { display: flex; gap: clamp(.75rem, 2vw, 1.25rem); }
-    .cell {
+    .mark { display: flex; gap: .55rem; text-decoration: none; }
+    .mark .cell {
       display: grid;
       grid-auto-flow: column;
       grid-template-rows: repeat(3, auto);
       grid-template-columns: repeat(2, auto);
-      gap: clamp(.9rem, 2.6vw, 1.6rem) clamp(.9rem, 2.6vw, 1.5rem);
-      padding: clamp(1.2rem, 3.5vw, 2rem);
-      background: var(--plate);
-      border: 1px solid var(--rule);
-      border-radius: 10px;
+      gap: .26rem .3rem;
     }
-    .dot {
-      width: clamp(1.6rem, 5vw, 2.6rem);
-      aspect-ratio: 1;
-      border-radius: 50%;
-      border: 2px solid var(--rule);
-      transform: scale(.85);
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: background-color .2s, border-color .2s, transform .2s;
+    .mark .dot { width: .36rem; aspect-ratio: 1; border-radius: 50%; background: #DADADA; }
+    .mark .dot.on { background: var(--ink); }
+
+    .site-head nav { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; }
+    .site-head nav a { text-decoration: none; color: var(--muted); font-size: .95rem; }
+    .site-head nav a:hover { color: var(--ink); }
+
+    /* ---------- Intro ---------- */
+    .intro { padding-block: clamp(3rem, 9vw, 7rem) clamp(2.5rem, 6vw, 4.5rem); }
+    .intro h1 {
+      margin: 0 0 1.25rem;
+      font-weight: 250;
+      font-size: clamp(2.6rem, 8vw, 5rem);
+      line-height: 1;
+      letter-spacing: -.03em;
     }
-    .dot[data-on="true"] {
-      background: var(--accent);
-      border-color: var(--accent);
-      transform: scale(1);
-      box-shadow: inset 0 -.18em 0 rgb(0 0 0 / .18);
-    }
-    .cells.intro .dot[data-on="true"] {
-      animation: rise .7s cubic-bezier(.2, .8, .2, 1) both;
-      animation-delay: calc(var(--i) * 120ms + 350ms);
-    }
-    @keyframes rise {
-      from { transform: scale(.3); opacity: 0; }
-      to   { transform: scale(1);  opacity: 1; }
-    }
-    .braille figcaption {
-      margin-top: 1rem;
-      max-width: 22em;
-      font-size: .9rem;
-      color: var(--muted);
+    .intro p {
+      margin: 0;
+      max-width: 32em;
+      font-weight: 300;
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      line-height: 1.55;
     }
 
     /* ---------- Sections ---------- */
-    .band {
-      border-top: 1px solid var(--rule);
-      padding-block: clamp(3rem, 7vw, 5rem);
-    }
+    .band { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
     .band h2 {
-      font-family: var(--display);
-      font-weight: 700;
-      font-size: clamp(1.9rem, 4vw, 2.6rem);
-      line-height: 1.1;
+      margin: 0 0 1.75rem;
+      font-weight: 300;
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      line-height: 1.15;
       letter-spacing: -.015em;
-      margin: 0 0 1.25rem;
     }
-    .band .intro-text { color: var(--muted); max-width: 40em; margin: 0; }
+    .band p { max-width: 40rem; margin: 0 0 1rem; }
 
-    /* Heading on the left, content on the right */
-    .split { display: grid; gap: 1.5rem; }
-    @media (min-width: 56rem) {
-      .split { grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 3rem; }
-    }
-
-    .prose p { max-width: 40em; margin: 0 0 1rem; }
-    .prose a, .contact-links a { text-underline-offset: .25em; }
-
-    .facts { margin: 1.75rem 0 0; display: grid; }
-    .facts div { display: grid; gap: .15rem 1.5rem; padding: .9rem 0; border-top: 1px solid var(--rule); }
-    .facts div:last-child { border-bottom: 1px solid var(--rule); }
-    @media (min-width: 40rem) { .facts div { grid-template-columns: 9rem 1fr; } }
-    .facts dt { color: var(--muted); font-size: .95rem; }
-    .facts dd { margin: 0; }
-
-    /* ---------- Projects ---------- */
-    .projects { margin-top: 2rem; border-bottom: 1px solid var(--rule); }
-    .project { border-top: 1px solid var(--rule); }
-    .project summary {
-      display: grid;
-      grid-template-columns: 3.5rem minmax(0, 1fr) 1.25rem;
-      grid-template-areas:
-        "year title mark"
-        ".    meta  ."
-        ".    tools .";
-      column-gap: 1rem;
-      padding: 1.35rem 0;
+    /* ---------- Project grid ---------- */
+    .filters { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; margin-bottom: 2.25rem; }
+    .filters button {
+      padding: .2rem 0;
+      border: 0;
+      border-bottom: 1px solid transparent;
+      background: none;
+      font: inherit;
+      color: var(--muted);
       cursor: pointer;
+    }
+    .filters button:hover { color: var(--ink); }
+    .filters button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+
+    .grid {
       list-style: none;
-    }
-    .project summary::-webkit-details-marker { display: none; }
-    .project .year { grid-area: year; color: var(--muted); padding-top: .3rem; font-variant-numeric: tabular-nums; }
-    .project h3 {
-      grid-area: title;
       margin: 0;
-      font-family: var(--display);
-      font-weight: 700;
-      font-size: clamp(1.25rem, 2.6vw, 1.6rem);
-      line-height: 1.2;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 18.5rem), 1fr));
+      gap: 2.75rem 2rem;
     }
-    .project .meta { grid-area: meta; margin-top: .3rem; color: var(--muted); font-size: .95rem; }
-    .project .tools { grid-area: tools; margin-top: .2rem; font-size: .95rem; }
-    .project summary:hover h3 { color: var(--accent); }
-    .mark { grid-area: mark; position: relative; width: 1.1rem; height: 1.1rem; margin-top: .4rem; }
-    .mark::before, .mark::after {
-      content: "";
-      position: absolute;
-      left: 0; right: 0; top: 50%;
-      height: 2px; margin-top: -1px;
-      background: var(--ink);
-      transition: transform .2s;
+    .card { display: block; text-decoration: none; }
+    .thumb {
+      aspect-ratio: 4 / 3;
+      background: var(--tile);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
     }
-    .mark::after { transform: rotate(90deg); }
-    .project[open] .mark::after { transform: rotate(0); }
-
-    .project-body { display: grid; gap: 2rem; padding: 0 0 2.25rem 4.5rem; }
-    @media (max-width: 40rem) { .project-body { padding-left: 0; } }
-    @media (min-width: 60rem) {
-      .project-body { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 3rem; }
+    .thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
     }
-    .project-body h4 { font-family: var(--display); font-size: 1.05rem; margin: 1.5rem 0 .35rem; }
-    .project-body h4:first-child { margin-top: 0; }
-    .project-body p { margin: 0 0 .9rem; max-width: 40em; }
-    .project-body .skills { margin-top: 1.25rem; color: var(--muted); font-size: .95rem; }
-    .project-body .skills span { color: var(--ink); font-weight: 600; margin-right: .35rem; }
-
-    .media { display: grid; gap: 1.25rem; align-content: start; }
-    .media figure { margin: 0; }
-    .media img {
-      display: block; width: 100%; height: auto;
-      border-radius: 6px; border: 1px solid var(--rule); background: var(--plate);
+    .card:hover .thumb img { transform: scale(1.03); }
+    .thumb .fallback { display: none; padding: 1rem; color: var(--muted); font-size: .9rem; text-align: center; }
+    .thumb.no-img .fallback { display: block; }
+    .card h3 {
+      margin: .9rem 0 .15rem;
+      font-weight: 400;
+      font-size: 1.05rem;
+      line-height: 1.35;
     }
-    .media figcaption { margin-top: .5rem; font-size: .875rem; color: var(--muted); }
+    .card:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; }
+    .card p { margin: 0; color: var(--muted); font-size: .9rem; }
 
     /* ---------- Experience ---------- */
-    .role { padding: 1.1rem 0; border-top: 1px solid var(--rule); }
-    .role:first-child { border-top: 0; padding-top: 0; }
-    .role-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 1.5rem; }
-    .role h3 { margin: 0; font-family: var(--display); font-size: 1.25rem; }
-    .role .when { color: var(--muted); font-size: .95rem; }
-    .role .where { margin: .15rem 0 .75rem; color: var(--muted); }
-    .role ul { margin: 0; padding-left: 1.1rem; max-width: 44em; }
-    .role li { margin-bottom: .4rem; }
+    .row { display: grid; gap: .5rem 2rem; padding-block: 1.75rem; border-top: 1px solid var(--rule); }
+    .row:last-child { border-bottom: 1px solid var(--rule); }
+    @media (min-width: 48rem) { .row { grid-template-columns: 12rem minmax(0, 1fr); } }
+    .row .when { color: var(--muted); font-size: .95rem; }
+    .row h3 { margin: 0; font-weight: 400; font-size: 1.15rem; line-height: 1.35; }
+    .row .where { margin: .1rem 0 .75rem; color: var(--muted); }
+    .row ul { margin: 0; padding-left: 1.1rem; max-width: 42rem; }
+    .row li { margin-bottom: .4rem; }
 
-    .citation { max-width: 44em; margin: 0; }
+    .citation { max-width: 44rem; }
 
-    /* ---------- Contact ---------- */
+    /* ---------- About and contact ---------- */
+    .facts { margin: 1.75rem 0 0; max-width: 40rem; }
+    .facts div { display: grid; gap: .1rem 1.5rem; padding: .8rem 0; border-top: 1px solid var(--rule); }
+    .facts div:last-child { border-bottom: 1px solid var(--rule); }
+    @media (min-width: 40rem) { .facts div { grid-template-columns: 8rem 1fr; } }
+    .facts dt { color: var(--muted); }
+    .facts dd { margin: 0; }
+
     .email {
-      font-family: var(--display);
-      font-weight: 700;
-      font-size: clamp(1.4rem, 4vw, 2.2rem);
+      font-weight: 250;
+      font-size: clamp(1.5rem, 4.5vw, 2.6rem);
+      line-height: 1.2;
+      letter-spacing: -.02em;
       text-decoration-color: var(--accent);
-      text-decoration-thickness: 2px;
-      text-underline-offset: .2em;
+      text-decoration-thickness: 1px;
+      text-underline-offset: .25em;
       overflow-wrap: anywhere;
     }
-    .contact-links { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; margin-top: 1.25rem; }
+    .links { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; margin-top: 1.25rem; }
+    .links a { text-underline-offset: .25em; text-decoration-thickness: 1px; }
 
     .foot { padding-block: 2rem 3rem; color: var(--muted); font-size: .9rem; }
     .foot p { margin: 0; }
 
+    /* ---------- Project pages ---------- */
+    .project { padding-block: 1rem 5rem; }
+    .back {
+      display: inline-block;
+      margin-bottom: 2.5rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .95rem;
+    }
+    .back:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+    .project h1 {
+      margin: 0 0 .75rem;
+      max-width: 22em;
+      font-weight: 250;
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      line-height: 1.08;
+      letter-spacing: -.025em;
+    }
+    .project h1:focus { outline: none; }
+    .p-meta { margin: 0 0 3.5rem; color: var(--muted); }
+
+    .p-section { display: grid; gap: .5rem 3rem; margin-bottom: 2.5rem; }
+    @media (min-width: 56rem) { .p-section { grid-template-columns: 12rem minmax(0, 40rem); } }
+    .p-section h2 { margin: 0; font-weight: 400; font-size: 1rem; line-height: 1.7; color: var(--muted); }
+    .p-section p { margin: 0 0 1rem; }
+    .p-section p:last-child { margin-bottom: 0; }
+
+    .figs { display: grid; gap: 1.75rem; margin: 0 0 4rem; align-items: start; grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 48rem) { .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .figs figure { margin: 0; }
+    .figs img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 40rem;
+      object-fit: contain;
+      background: var(--tile);
+    }
+    .figs figcaption { margin-top: .6rem; color: var(--muted); font-size: .875rem; }
+    .figs.full { grid-template-columns: minmax(0, 1fr); }
+    .figs.full img { max-height: none; }
+
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
     }
   </style>
+  <noscript><style>.project[hidden] { display: block !important; }</style></noscript>
 </head>
 
 <body>
   <a class="skip" href="#projects">Skip to projects</a>
 
   <header class="site-head wrap">
+    <a class="mark" href="#home" aria-label="Daniel Brightman, home">
+      <span class="cell">
+        <span class="dot on"></span><span class="dot"></span><span class="dot"></span>
+        <span class="dot on"></span><span class="dot on"></span><span class="dot"></span>
+      </span>
+      <span class="cell">
+        <span class="dot on"></span><span class="dot on"></span><span class="dot"></span>
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      </span>
+    </a>
     <nav aria-label="Main">
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
+      <a href="https://drive.google.com/file/d/1jfCPJwjNBH_ZPnUcc279DuuvksWwIvYY/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
     </nav>
   </header>
 
   <main>
-    <!-- ================= HERO ================= -->
-    <div class="hero wrap">
-      <div>
-        <h1><span>Daniel</span><span>Brightman</span></h1>
-        <p class="lede">Mechanical engineering student at Northeastern. I build robots, instruments, and the electronics inside them, from CAD to PCB to firmware.</p>
-        <div class="actions">
-          <a class="btn" href="#projects">See projects</a>
-          <a class="btn line" href="https://drive.google.com/file/d/1jfCPJwjNBH_ZPnUcc279DuuvksWwIvYY/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
-          <a class="btn line" href="mailto:brightman.d@northeastern.edu">Email me</a>
-        </div>
+    <!-- =================== HOME VIEW =================== -->
+    <div id="home">
+
+      <div class="intro wrap">
+        <h1>Daniel Brightman</h1>
+        <p>Mechanical engineering student at Northeastern University. I build robots, instruments, and the electronics inside them, from CAD to PCB to firmware.</p>
       </div>
 
-      <figure class="braille">
-        <div class="cells intro" role="img" aria-label="The letters D and B written in braille">
-          <span class="cell">
-            <span class="dot" data-on="true"  style="--i:0"></span>
-            <span class="dot" data-on="false"></span>
-            <span class="dot" data-on="false"></span>
-            <span class="dot" data-on="true"  style="--i:1"></span>
-            <span class="dot" data-on="true"  style="--i:2"></span>
-            <span class="dot" data-on="false"></span>
-          </span>
-          <span class="cell">
-            <span class="dot" data-on="true"  style="--i:3"></span>
-            <span class="dot" data-on="true"  style="--i:4"></span>
-            <span class="dot" data-on="false"></span>
-            <span class="dot" data-on="false"></span>
-            <span class="dot" data-on="false"></span>
-            <span class="dot" data-on="false"></span>
-          </span>
-        </div>
-        <figcaption>My initials in braille, like the display I built at Forge. Tap a dot to flip it. <a href="#braille">Read about the display.</a></figcaption>
-      </figure>
-    </div>
-
-    <!-- ================= PROJECTS ================= -->
-    <section class="band" id="projects" aria-labelledby="projects-title">
-      <div class="wrap">
+      <section class="band wrap" id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title">Projects</h2>
-        <p class="intro-text">Open a project to see how it was built.</p>
 
-        <div class="projects">
-
-          <!-- Dispenser -->
-          <details class="project" id="dispenser">
-            <summary>
-              <span class="year">2026</span>
-              <h3>Automated dry-ingredient dispenser</h3>
-              <span class="mark" aria-hidden="true"></span>
-              <span class="meta">Hardware project lead, Northeastern Forge. In progress.</span>
-              <span class="tools">ESP32-S3, servos, force sensors, KiCad</span>
-            </summary>
-            <div class="project-body">
-              <div>
-                <h4>What it is</h4>
-                <p>A five-terminal machine that measures out dry ingredients to a target weight. I lead a seven-person team of mechanical and electrical engineers.</p>
-                <h4>How it works</h4>
-                <p>Each terminal has a custom container and a servo-driven rotating-dowel gate that meters the flow. A 7-inch ESP32-S3 touchscreen lets the user enter amounts. Force sensors (read through ADS1115 converters) and servos (driven by a PCA9685 board) form a closed loop, so each terminal opens and closes until its target weight is reached.</p>
-                <h4>Where it's headed</h4>
-                <p>The full circuit schematic is in KiCad, and the plan is to move from prototype wiring to a custom PCB.</p>
-                <p class="skills"><span>Skills used</span>Team leadership, closed-loop control, mechatronics integration, schematic design</p>
-              </div>
-              <div class="media">
-                <figure><img src="images/dispenser-1.jpg" alt="Prototype of the dry-ingredient dispenser"><figcaption>The dispenser prototype</figcaption></figure>
-              </div>
-            </div>
-          </details>
-
-          <!-- Braille display -->
-          <details class="project" id="braille">
-            <summary>
-              <span class="year">2026</span>
-              <h3>Hand-held dynamic braille display</h3>
-              <span class="mark" aria-hidden="true"></span>
-              <span class="meta">Hardware team member, Northeastern Forge</span>
-              <span class="tools">Rack and pinion, ESP32, C++, KiCad</span>
-            </summary>
-            <div class="project-body">
-              <div>
-                <h4>The goal</h4>
-                <p>Our Forge group's theme was advancing education. We set out to make braille reading easier and more affordable with a hand-held device that takes a sentence and raises it as physical braille.</p>
-                <h4>The mechanism</h4>
-                <p>Each braille pin is notched and linked to a gear. A rack and pinion turns servo rotation into linear motion, and a patterned surface turns that motion into vertical pin height.</p>
-                <h4>Electronics and code</h4>
-                <p>An Arduino Nano ESP32 runs C++ that converts text into pin positions. I wrote the control program: a class for each braille cell and a queue for the sentence, with each pattern stored as ones (pin up) and zeros (pin down). It adds the indicator for capitals and numbers, a button pauses reading, and a potentiometer sets the reading speed. I also helped iterate the circuits and designed a KiCad PCB so everything fits cleanly in the body.</p>
-                <h4>Problems and fixes</h4>
-                <p>Linear servos small enough to fit the case did not have enough travel, so we switched to rotational motion with a rack and pinion. The ESP32 also ran out of pins for our planned 10 cells, so we cut the design to 2 cells.</p>
-                <p class="skills"><span>Skills used</span>Compact mechanism design, microcontroller I/O limits, embedded C++, object-oriented design, rapid prototyping</p>
-              </div>
-              <div class="media">
-                <figure><img src="images/braille-body.jpg" alt="Inside of the final braille display body"><figcaption>Inside the final body</figcaption></figure>
-                <figure><img src="images/braille-pcb.jpg" alt="KiCad layout of the braille display circuit board"><figcaption>KiCad layout of the final PCB</figcaption></figure>
-              </div>
-            </div>
-          </details>
-
-          <!-- Head phantom -->
-          <details class="project" id="phantom">
-            <summary>
-              <span class="year">2025</span>
-              <h3>Pediatric MRI head phantom</h3>
-              <span class="mark" aria-hidden="true"></span>
-              <span class="meta">Research engineer, Martinos Center, Mass General Brigham</span>
-              <span class="tools">CAD, mesh editing, 3D printing</span>
-            </summary>
-            <div class="project-body">
-              <div>
-                <h4>Why it matters</h4>
-                <p>An MRI head phantom is a 3D-printed model filled with a solution that mimics brain MR signal and conductivity. Metal braces distort the magnetic field and leave parts of a scan blurry or missing. This phantom gives researchers a controlled way to study those artifacts and test better field mapping. I built it with Dr. Jason Stockmann to support pediatric imaging research.</p>
-                <h4>What I built</h4>
-                <p>I started from the "Angel 1" head mesh in the Martinos Center phantom wiki and added an extruded section that sticks out from the skull, so brace wires and brackets can be attached. I tuned the spacing between the extrusion and the outer wall so it produces realistic artifacts while staying watertight.</p>
-                <h4>Result</h4>
-                <p>The phantom is still used in ongoing research. Field mapping and correction tests on it have shown improved image quality for scans affected by braces.</p>
-                <p class="skills"><span>Skills used</span>3D modeling and mesh editing, design for 3D printing, tolerance tuning, leak prevention, research collaboration</p>
-              </div>
-              <div class="media">
-                <figure><img src="images/phantom-assembled.jpg" alt="Assembled pediatric head phantom with a braces attachment"><figcaption>Assembled phantom with braces attachment</figcaption></figure>
-                <figure><img src="images/phantom-scan.jpg" alt="MRI scan results showing artifact correction"><figcaption>MRI scan showing artifact correction</figcaption></figure>
-              </div>
-            </div>
-          </details>
-
-          <!-- Field-mapping robot GUI -->
-          <details class="project" id="field-mapping-robot">
-            <summary>
-              <span class="year">2025</span>
-              <h3>Field-mapping robot interface for low-field MRI</h3>
-              <span class="mark" aria-hidden="true"></span>
-              <span class="meta">Research engineer, Martinos Center, Mass General Brigham</span>
-              <span class="tools">Python GUI, CAD, motion control</span>
-            </summary>
-            <div class="project-body">
-              <div>
-                <h4>Context</h4>
-                <p>A low-field MRI system uses a 3D Cartesian robot to move a small magnetic field sensor from point to point. The robot follows a path from a CSV file, and a Python GUI sets the start position and controls the scan.</p>
-                <h4>Software</h4>
-                <p>I extended the existing GUI so long scans are easier to run. A progress bar shows how much of the run is done. A keep-position option holds the sensor at the center of the MRI without re-entering the start position each time. A pause feature lets the robot stop mid-run and continue later, which wasn't possible before.</p>
-                <h4>Hardware</h4>
-                <p>I designed CAD mounts that hold the metal bar positioning the sensor inside the MRI, so alignment stays consistent during motion. I also designed base hold-downs that steady the robot, which cut vibration and noise.</p>
-                <p class="skills"><span>Skills used</span>Python, GUI development, system integration, CAD for performance</p>
-              </div>
-              <div class="media">
-                <figure><img src="images/xyz-gui.jpg" alt="Updated robot control GUI"><figcaption>Updated GUI</figcaption></figure>
-                <figure><img src="images/xyz-holder.jpg" alt="CAD model of the sensor holder for the robot"><figcaption>CAD of the sensor holder</figcaption></figure>
-              </div>
-            </div>
-          </details>
-
-          <!-- MRI coil -->
-          <details class="project" id="coil-remap">
-            <summary>
-              <span class="year">2025</span>
-              <h3>Low-field MRI coil rewiring and connector integration</h3>
-              <span class="mark" aria-hidden="true"></span>
-              <span class="meta">Research engineer, Martinos Center, Mass General Brigham</span>
-              <span class="tools">ODU connectors, KiCad, Onshape, mill machining</span>
-            </summary>
-            <div class="project-body">
-              <div>
-                <h4>The job</h4>
-                <p>A low-field AC/DC MRI coil developed by Dr. Stockmann needed new ODU connectors so it could connect to a shim amplifier.</p>
-                <h4>Wiring and mount</h4>
-                <p>I redesigned the wiring layout, cut each lead to length, and resoldered it to the correct ODU pin. I modeled a mount that holds the female ODU connector and attaches to the coil body, using the housing's existing cutouts, and machined the main connector opening on a mill.</p>
-                <h4>Strain relief</h4>
-                <p>The old cable end was loose and easy to damage, so I designed a 3D-printed cable housing in Onshape. It has three symmetrical sections with a slot for each wire, so the cable goes in the same way every time, and a ridge at the end that clamps the cable and stops it pulling loose.</p>
-                <h4>Coil-switching board</h4>
-                <p>I reworked an existing KiCad PCB to use an 8-wire ribbon cable, so researchers can switch between two coils with different wiring without rewiring the system. I sourced and checked parts through Digi-Key and Mouser, soldered the board, and integrated it into the shim amplifier. It now gives the team fast coil switching and a smoother workflow.</p>
-                <p class="skills"><span>Skills used</span>Onshape CAD, design for 3D printing, KiCad PCB design, soldering, mill machining, system integration</p>
-              </div>
-              <div class="media">
-                <figure><img src="images/coil-wiring.jpg" alt="Final wiring configuration of the MRI coil"><figcaption>Final wiring configuration</figcaption></figure>
-                <figure><img src="images/coil-pcb.jpg" alt="Assembled coil-switching PCB with ODU connector"><figcaption>Assembled PCB with ODU connector</figcaption></figure>
-              </div>
-            </div>
-          </details>
-
-          <!-- Competition robot -->
-          <details class="project" id="unibots">
-            <summary>
-              <span class="year">2025</span>
-              <h3>UniBots UK competition robot, first place</h3>
-              <span class="mark" aria-hidden="true"></span>
-              <span class="meta">Club leader, Northeastern University London Robotics</span>
-              <span class="tools">Arduino, vacuum intake, collision-avoidance sensors</span>
-            </summary>
-            <div class="project-body">
-              <div>
-                <h4>The challenge</h4>
-                <p>UniBots UK is a points-based competition. Robots collect ping pong balls and miniature rugby balls from an arena and return them to their starting zone.</p>
-                <h4>Our approach</h4>
-                <p>We built an Arduino robot and wrote its control code and game strategy. To stand apart, we used a vacuum intake that picks up ping pong balls and stores them in a vertical tube. The opening is sized so ping pong balls fit but the larger rugby balls don't. We iterated on the chamber and intake dimensions to balance strong suction with an opening wide enough for fast, consistent pickup.</p>
-                <p>Large-capacity batteries powered the drive motors, and front-mounted sensors detected other robots to avoid collision penalties. We placed first out of 13 teams, including graduate-level engineers.</p>
-                <p class="skills"><span>Skills used</span>Arduino C++, autonomous control, chassis design, component sourcing, battery power management, team planning</p>
-              </div>
-              <div class="media">
-                <figure><img src="images/competition-robot.jpg" alt="The winning competition robot"><figcaption>The robot at the tournament</figcaption></figure>
-                <figure><img src="images/competition-team.jpg" alt="The winning Northeastern London Robotics team"><figcaption>Northeastern London Robotics team</figcaption></figure>
-              </div>
-            </div>
-          </details>
-
-          <!-- Wi-Fi robot -->
-          <details class="project" id="wifi-robot">
-            <summary>
-              <span class="year">2024</span>
-              <h3>Wi-Fi controlled cleaning robot</h3>
-              <span class="mark" aria-hidden="true"></span>
-              <span class="meta">Student project, Northeastern University</span>
-              <span class="tools">Raspberry Pi Pico, MicroPython, HTML and JavaScript</span>
-            </summary>
-            <div class="project-body">
-              <div>
-                <h4>What it does</h4>
-                <p>A mobile robot with an arm that you drive from any phone or laptop. The Raspberry Pi Pico creates its own password-protected Wi-Fi network and hosts the control website itself, so it needs no internet connection or outside server.</p>
-                <h4>How I built it</h4>
-                <p>I wrote the MicroPython that serves the site, then built an HTML and JavaScript control panel for driving and arm movement. Through testing, I refined the controls until inputs were responsive, consistent, and easy to use.</p>
-                <p class="skills"><span>Skills used</span>MicroPython, HTML and JavaScript, wireless communication, iterative design</p>
-              </div>
-              <div class="media">
-                <figure><img src="images/wifi-robot.jpg" alt="The completed Wi-Fi controlled robot"><figcaption>The completed robot</figcaption></figure>
-                <figure><img src="images/wifi-gui.jpg" alt="Control panel for the Wi-Fi robot"><figcaption>Near-final control panel</figcaption></figure>
-              </div>
-            </div>
-          </details>
-
+        <div class="filters" hidden role="group" aria-label="Filter projects">
+          <button type="button" data-cat="all" aria-pressed="true">All</button>
+          <button type="button" data-cat="research" aria-pressed="false">Research</button>
+          <button type="button" data-cat="teams" aria-pressed="false">Teams</button>
+          <button type="button" data-cat="solo" aria-pressed="false">Solo</button>
         </div>
-      </div>
-    </section>
 
-    <!-- ================= EXPERIENCE ================= -->
-    <section class="band" id="experience" aria-labelledby="experience-title">
-      <div class="wrap split">
+        <ul class="grid">
+          <li data-cat="research">
+            <a class="card" href="#field-mapping-robot">
+              <div class="thumb"><img src="cartesian_robot_1.JPG" width="2048" height="1542" alt="Cartesian robot used for low-field MRI field mapping" loading="lazy" decoding="async"><span class="fallback">Photos coming soon</span></div>
+              <h3>Field-mapping robot interface</h3>
+              <p>Martinos Center, 2025</p>
+            </a>
+          </li>
+          <li data-cat="research">
+            <a class="card" href="#phantom">
+              <div class="thumb"><img src="full_head_phantom.png" width="983" height="911" alt="CAD render of the pediatric MRI head phantom" loading="lazy" decoding="async"><span class="fallback">Photos coming soon</span></div>
+              <h3>Pediatric MRI head phantom</h3>
+              <p>Martinos Center, 2025</p>
+            </a>
+          </li>
+          <li data-cat="teams">
+            <a class="card" href="#unibots">
+              <div class="thumb"><img src="unibots_robot_front.JPG" width="2208" height="1656" alt="The UniBots UK competition robot" loading="lazy" decoding="async"><span class="fallback">Photos coming soon</span></div>
+              <h3>UniBots UK competition robot</h3>
+              <p>Northeastern London Robotics, 2025, first place</p>
+            </a>
+          </li>
+          <li data-cat="teams">
+            <a class="card" href="#braille">
+              <div class="thumb"><img src="braille_display.jpg" alt="The hand-held braille display" loading="lazy" decoding="async"><span class="fallback">Photos coming soon</span></div>
+              <h3>Hand-held braille display</h3>
+              <p>Northeastern Forge, 2026</p>
+            </a>
+          </li>
+          <li data-cat="teams">
+            <a class="card" href="#dispenser">
+              <div class="thumb"><img src="dispenser.jpg" alt="The dry-ingredient dispenser prototype" loading="lazy" decoding="async"><span class="fallback">Photos coming soon</span></div>
+              <h3>Automated dry-ingredient dispenser</h3>
+              <p>Northeastern Forge, 2026, in progress</p>
+            </a>
+          </li>
+          <li data-cat="research">
+            <a class="card" href="#coil-remap">
+              <div class="thumb"><img src="odu_connector.png" width="855" height="787" alt="ODU connector used on the low-field MRI coil" loading="lazy" decoding="async"><span class="fallback">Photos coming soon</span></div>
+              <h3>MRI coil rewiring and connectors</h3>
+              <p>Martinos Center, 2025</p>
+            </a>
+          </li>
+          <li data-cat="solo">
+            <a class="card" href="#wifi-robot">
+              <div class="thumb"><img src="robot_final.PNG" width="1200" height="941" alt="The completed Wi-Fi controlled robot" loading="lazy" decoding="async"><span class="fallback">Photos coming soon</span></div>
+              <h3>Wi-Fi controlled cleaning robot</h3>
+              <p>Student project, 2024</p>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="band wrap" id="experience" aria-labelledby="experience-title">
         <h2 id="experience-title">Experience</h2>
-        <div>
-          <div class="role">
-            <div class="role-head">
-              <h3>Mechanical engineer co-op</h3>
-              <span class="when">July 2026 to present</span>
-            </div>
+
+        <div class="row">
+          <div class="when">July 2026 to present</div>
+          <div>
+            <h3>Mechanical engineer co-op</h3>
             <p class="where">AutonomUS Medical Technologies, with MIT Lincoln Laboratory. Surgical robotics startup, Cambridge, MA.</p>
             <ul>
               <li>Designed and tested a single-use, fully FDM 3D-printed sterile cartridge that holds a needle, guidewire, and catheter and mates with the robotic device. Optimized it for manufacture and produced 20 units for cadaver testing.</li>
@@ -544,12 +359,12 @@
               <li>Validated a 25 N force sensor against a Mark-10 using Arduino and live Python logging, and designed multiple KiCad PCBs for the final device.</li>
             </ul>
           </div>
+        </div>
 
-          <div class="role">
-            <div class="role-head">
-              <h3>Research engineer</h3>
-              <span class="when">June 2024 to September 2025</span>
-            </div>
+        <div class="row">
+          <div class="when">June 2024 to September 2025</div>
+          <div>
+            <h3>Research engineer</h3>
             <p class="where">Martinos Center, Mass General Brigham. Maker space, Charlestown, Boston, MA.</p>
             <ul>
               <li>Developed and iterated on CAD models for MRI phantom testing and prototyping.</li>
@@ -558,49 +373,329 @@
             </ul>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ================= PUBLICATION ================= -->
-    <section class="band" id="publication" aria-labelledby="publication-title">
-      <div class="wrap split">
+      <section class="band wrap" id="publication" aria-labelledby="publication-title">
         <h2 id="publication-title">Publication</h2>
         <p class="citation">Craven-Brightman L, Straney D, Śliwiak M, Witzel T, Bulun K, Ugurdag HF, Hong H, <strong>Brightman D</strong>, Wald L, Guerin B, Stockmann J. "An open-source FPGA-based 64-channel arbitrary waveform controller with integrated shim current drivers that operates inside the scanner room." <em>Magnetic Resonance in Medicine</em>. Under review, 2026.</p>
-      </div>
-    </section>
+      </section>
 
-    <!-- ================= ABOUT ================= -->
-    <section class="band" id="about" aria-labelledby="about-title">
-      <div class="wrap split">
+      <section class="band wrap" id="about" aria-labelledby="about-title">
         <h2 id="about-title">About</h2>
-        <div class="prose">
-          <p>I'm a mechanical engineering student at Northeastern University, from Cambridge, MA. I'm drawn to mechatronics because it joins hands-on building with the logic of software and controls.</p>
-          <p>I like the whole build cycle: CAD, fabrication, electronics, integration, and iteration. It's most rewarding when the result is a tool that helps people. Outside the lab, I backpack, kayak, and play hockey.</p>
-          <dl class="facts">
-            <div><dt>Studying</dt><dd>Mechanical engineering, Northeastern University, class of 2028</dd></div>
-            <div><dt>Co-op</dt><dd>Mechanical engineer at AutonomUS Medical Technologies, surgical robotics</dd></div>
-            <div><dt>Research</dt><dd>Martinos Center, Mass General Brigham, 2024 to 2025</dd></div>
-            <div><dt>Competition</dt><dd>First place at UniBots UK 2025</dd></div>
-            <div><dt>Tools</dt><dd>SolidWorks (CSWP certified), Onshape, Fusion 360, KiCad, Python, C++, MATLAB, Git</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
+        <p>I'm a mechanical engineering student at Northeastern University, from Cambridge, MA. I'm drawn to mechatronics because it joins hands-on building with the logic of software and controls.</p>
+        <p>I like the whole build cycle: CAD, fabrication, electronics, integration, and iteration. It's most rewarding when the result is a tool that helps people. Outside the lab, I backpack, kayak, and play hockey.</p>
+        <dl class="facts">
+          <div><dt>Education</dt><dd>Northeastern University, mechanical engineering, class of 2028</dd></div>
+          <div><dt>Tools</dt><dd>SolidWorks (CSWP certified), Onshape, Fusion 360, KiCad, Python, C++, MATLAB, Git</dd></div>
+        </dl>
+      </section>
 
-    <!-- ================= CONTACT ================= -->
-    <section class="band" id="contact" aria-labelledby="contact-title">
-      <div class="wrap split">
+      <section class="band wrap" id="contact" aria-labelledby="contact-title">
         <h2 id="contact-title">Contact</h2>
-        <div class="prose">
-          <p>I'm looking for hands-on engineering work with a collaborative team, including co-ops and research on projects that help people.</p>
-          <p><a class="email" href="mailto:brightman.d@northeastern.edu">brightman.d@northeastern.edu</a></p>
-          <div class="contact-links">
-            <a href="https://www.linkedin.com/in/daniel-brightman617" target="_blank" rel="noopener">LinkedIn</a>
-            <a href="https://drive.google.com/file/d/1jfCPJwjNBH_ZPnUcc279DuuvksWwIvYY/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
-          </div>
+        <p>I'm looking for hands-on engineering work with a collaborative team, including co-ops and research on projects that help people.</p>
+        <p><a class="email" href="mailto:brightman.d@northeastern.edu">brightman.d@northeastern.edu</a></p>
+        <div class="links">
+          <a href="https://www.linkedin.com/in/daniel-brightman617" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://drive.google.com/file/d/1jfCPJwjNBH_ZPnUcc279DuuvksWwIvYY/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- =================== PROJECT VIEWS =================== -->
+
+    <article class="project wrap" id="field-mapping-robot" hidden>
+      <a class="back" href="#projects">Back to projects</a>
+      <h1 tabindex="-1">Field-mapping robot interface for low-field MRI</h1>
+      <p class="p-meta">Research engineer, Martinos Center, Mass General Brigham, 2025</p>
+
+      <div class="p-section">
+        <h2>Context</h2>
+        <div>
+          <p>A low-field MRI system uses a 3D Cartesian robot to move a small magnetic field sensor from point to point. The robot follows a path from a CSV file, and a Python GUI sets the start position and controls the scan.</p>
         </div>
       </div>
-    </section>
+      <div class="figs">
+        <figure><img src="cartesian_robot_2.png" width="1608" height="1205" alt="Cartesian robot with CAD additions" loading="lazy" decoding="async"><figcaption>Cartesian robot with CAD additions</figcaption></figure>
+      </div>
+
+      <div class="p-section">
+        <h2>Software</h2>
+        <div>
+          <p>I extended the existing GUI so long scans are easier to run. A progress bar shows how much of the run is done. A keep-position option holds the sensor at the center of the MRI without re-entering the start position each time. A pause feature lets the robot stop mid-run and continue later, which wasn't possible before.</p>
+        </div>
+      </div>
+      <div class="figs full">
+        <figure><img src="GUI_2.png" width="2255" height="1407" alt="Updated robot control GUI" loading="lazy" decoding="async"><figcaption>Updated GUI</figcaption></figure>
+      </div>
+
+      <div class="p-section">
+        <h2>Hardware</h2>
+        <div>
+          <p>I designed CAD mounts that hold the metal bar positioning the sensor inside the MRI, so alignment stays consistent during motion. I also designed base hold-downs that steady the robot, which cut vibration and noise.</p>
+        </div>
+      </div>
+      <div class="figs">
+        <figure><img src="cartesian_robot_baseplate_cad.png" width="1168" height="583" alt="CAD model of the robot baseplate" loading="lazy" decoding="async"><figcaption>CAD of the baseplate</figcaption></figure>
+        <figure><img src="cartesian_robot_holder_cad.png" width="1416" height="840" alt="CAD model of the sensor holder" loading="lazy" decoding="async"><figcaption>CAD of the sensor holder</figcaption></figure>
+      </div>
+
+      <div class="p-section">
+        <h2>Skills</h2>
+        <p>Python, GUI development, system integration, CAD for performance</p>
+      </div>
+    </article>
+
+    <article class="project wrap" id="phantom" hidden>
+      <a class="back" href="#projects">Back to projects</a>
+      <h1 tabindex="-1">Pediatric MRI head phantom</h1>
+      <p class="p-meta">Research engineer, Martinos Center, Mass General Brigham, 2025</p>
+
+      <div class="p-section">
+        <h2>Why it matters</h2>
+        <div>
+          <p>An MRI head phantom is a 3D-printed model filled with a solution that mimics brain MR signal and conductivity. Metal braces distort the magnetic field and leave parts of a scan blurry or missing. This phantom gives researchers a controlled way to study those artifacts and test better field mapping. I built it with Dr. Jason Stockmann to support pediatric imaging research.</p>
+        </div>
+      </div>
+      <div class="figs full">
+        <figure><img src="braces_phantom_overview.png" width="1302" height="709" alt="Pediatric head phantom with braces attachment" loading="lazy" decoding="async"><figcaption>Pediatric head phantom with braces attachment</figcaption></figure>
+      </div>
+
+      <div class="p-section">
+        <h2>What I built</h2>
+        <div>
+          <p>I started from the "Angel 1" head mesh in the Martinos Center phantom wiki and added an extruded section that sticks out from the skull, so brace wires and brackets can be attached. I tuned the spacing between the extrusion and the outer wall so it produces realistic artifacts while staying watertight.</p>
+        </div>
+      </div>
+      <div class="figs">
+        <figure><img src="full_head_phantom.png" width="983" height="911" alt="Full assembled head phantom" loading="lazy" decoding="async"><figcaption>Full assembled head phantom</figcaption></figure>
+        <figure><img src="inside_head_phantom.png" width="943" height="926" alt="Internal structure of the head phantom" loading="lazy" decoding="async"><figcaption>Internal structure of the head phantom</figcaption></figure>
+      </div>
+
+      <div class="p-section">
+        <h2>Result</h2>
+        <div>
+          <p>The phantom is still used in ongoing research. Field mapping and correction tests on it have shown improved image quality for scans affected by braces.</p>
+        </div>
+      </div>
+      <div class="figs full">
+        <figure><img src="braces_phantom_data_results.png" width="1849" height="668" alt="MRI scan results showing artifact correction" loading="lazy" decoding="async"><figcaption>MRI scan results showing artifact correction</figcaption></figure>
+      </div>
+
+      <div class="p-section">
+        <h2>Skills</h2>
+        <p>3D modeling and mesh editing, design for 3D printing, tolerance tuning, leak prevention, research collaboration</p>
+      </div>
+    </article>
+
+    <article class="project wrap" id="unibots" hidden>
+      <a class="back" href="#projects">Back to projects</a>
+      <h1 tabindex="-1">UniBots UK competition robot, first place</h1>
+      <p class="p-meta">Club leader, Northeastern University London Robotics, 2025</p>
+
+      <div class="p-section">
+        <h2>The challenge</h2>
+        <div>
+          <p>UniBots UK is a points-based competition. Robots collect ping pong balls and miniature rugby balls from an arena and return them to their starting zone.</p>
+        </div>
+      </div>
+      <div class="figs">
+        <figure><img src="unibots_tournament.png" width="1620" height="1124" alt="The UniBots UK 2025 tournament arena" loading="lazy" decoding="async"><figcaption>UniBots UK 2025 tournament</figcaption></figure>
+      </div>
+
+      <div class="p-section">
+        <h2>Our approach</h2>
+        <div>
+          <p>We built an Arduino robot and wrote its control code and game strategy. To stand apart, we used a vacuum intake that picks up ping pong balls and stores them in a vertical tube. The opening is sized so ping pong balls fit but the larger rugby balls don't. We iterated on the chamber and intake dimensions to balance strong suction with an opening wide enough for fast, consistent pickup.</p>
+          <p>Large-capacity batteries powered the drive motors, and front-mounted sensors detected other robots to avoid collision penalties.</p>
+        </div>
+      </div>
+      <div class="figs">
+        <figure><img src="unibots_robot_front.JPG" width="2208" height="1656" alt="Front of the automated robot" loading="lazy" decoding="async"><figcaption>The robot from the front</figcaption></figure>
+        <figure><img src="unibots_robot_top.png" width="913" height="839" alt="Interior components of the robot" loading="lazy" decoding="async"><figcaption>Interior components</figcaption></figure>
+      </div>
+
+      <div class="p-section">
+        <h2>Result</h2>
+        <div>
+          <p>We placed first out of 13 teams, including graduate-level engineers.</p>
+        </div>
+      </div>
+      <div class="figs">
+        <figure><img src="winning_picture.JPG" width="1419" height="1410" alt="The winning Northeastern London Robotics team" loading="lazy" decoding="async"><figcaption>Northeastern London Robotics winning team</figcaption></figure>
+      </div>
+
+      <div class="p-section">
+        <h2>Skills</h2>
+        <p>Arduino C++, autonomous control, chassis design, component sourcing, battery power management, team planning</p>
+      </div>
+    </article>
+
+    <article class="project wrap" id="braille" hidden>
+      <a class="back" href="#projects">Back to projects</a>
+      <h1 tabindex="-1">Hand-held dynamic braille display</h1>
+      <p class="p-meta">Hardware team member, Northeastern Forge, 2026</p>
+
+      <div class="p-section">
+        <h2>The goal</h2>
+        <div>
+          <p>Our Forge group's theme was advancing education. We set out to make braille reading easier and more affordable with a hand-held device that takes a sentence and raises it as physical braille.</p>
+        </div>
+      </div>
+      <div class="figs">
+        <figure><img src="braille_display.jpg" alt="The hand-held braille display" loading="lazy" decoding="async"><figcaption>The finished display</figcaption></figure>
+      </div>
+
+      <div class="p-section">
+        <h2>The mechanism</h2>
+        <div>
+          <p>Each braille pin is notched and linked to a gear. A rack and pinion turns servo rotation into linear motion, and a patterned surface turns that motion into vertical pin height.</p>
+        </div>
+      </div>
+
+      <div class="p-section">
+        <h2>Electronics and code</h2>
+        <div>
+          <p>An Arduino Nano ESP32 runs C++ that converts text into pin positions. I wrote the control program: a class for each braille cell and a queue for the sentence, with each pattern stored as ones (pin up) and zeros (pin down). It adds the indicator for capitals and numbers, a button pauses reading, and a potentiometer sets the reading speed. I also helped iterate the circuits and designed a KiCad PCB so everything fits cleanly in the body.</p>
+        </div>
+      </div>
+      <div class="figs">
+        <figure><img src="braille_pcb.jpg" alt="KiCad layout of the braille display circuit board" loading="lazy" decoding="async"><figcaption>KiCad layout of the final PCB</figcaption></figure>
+      </div>
+
+      <div class="p-section">
+        <h2>Problems and fixes</h2>
+        <div>
+          <p>Linear servos small enough to fit the case did not have enough travel, so we switched to rotational motion with a rack and pinion. The ESP32 also ran out of pins for our planned 10 cells, so we cut the design to 2 cells.</p>
+        </div>
+      </div>
+
+      <div class="p-section">
+        <h2>Skills</h2>
+        <p>Compact mechanism design, microcontroller I/O limits, embedded C++, object-oriented design, rapid prototyping</p>
+      </div>
+    </article>
+
+    <article class="project wrap" id="dispenser" hidden>
+      <a class="back" href="#projects">Back to projects</a>
+      <h1 tabindex="-1">Automated dry-ingredient dispenser</h1>
+      <p class="p-meta">Hardware project lead, Northeastern Forge, 2026, in progress</p>
+
+      <div class="p-section">
+        <h2>What it is</h2>
+        <div>
+          <p>A five-terminal machine that measures out dry ingredients to a target weight. I lead a seven-person team of mechanical and electrical engineers.</p>
+        </div>
+      </div>
+      <div class="figs">
+        <figure><img src="dispenser.jpg" alt="Prototype of the dry-ingredient dispenser" loading="lazy" decoding="async"><figcaption>The dispenser prototype</figcaption></figure>
+      </div>
+
+      <div class="p-section">
+        <h2>How it works</h2>
+        <div>
+          <p>Each terminal has a custom container and a servo-driven rotating-dowel gate that meters the flow. A 7-inch ESP32-S3 touchscreen lets the user enter amounts. Force sensors (read through ADS1115 converters) and servos (driven by a PCA9685 board) form a closed loop, so each terminal opens and closes until its target weight is reached.</p>
+        </div>
+      </div>
+
+      <div class="p-section">
+        <h2>Where it's headed</h2>
+        <div>
+          <p>The full circuit schematic is in KiCad, and the plan is to move from prototype wiring to a custom PCB.</p>
+        </div>
+      </div>
+
+      <div class="p-section">
+        <h2>Skills</h2>
+        <p>Team leadership, closed-loop control, mechatronics integration, schematic design</p>
+      </div>
+    </article>
+
+    <article class="project wrap" id="coil-remap" hidden>
+      <a class="back" href="#projects">Back to projects</a>
+      <h1 tabindex="-1">Low-field MRI coil rewiring and connector integration</h1>
+      <p class="p-meta">Research engineer, Martinos Center, Mass General Brigham, 2025</p>
+
+      <div class="p-section">
+        <h2>The job</h2>
+        <div>
+          <p>A low-field AC/DC MRI coil developed by Dr. Stockmann needed new ODU connectors so it could connect to a shim amplifier.</p>
+        </div>
+      </div>
+      <div class="figs">
+        <figure><img src="odu_connector.png" width="855" height="787" alt="ODU connector" loading="lazy" decoding="async"><figcaption>The ODU connector</figcaption></figure>
+      </div>
+
+      <div class="p-section">
+        <h2>Wiring and mount</h2>
+        <div>
+          <p>I redesigned the wiring layout, cut each lead to length, and resoldered it to the correct ODU pin. I modeled a mount that holds the female ODU connector and attaches to the coil body, using the housing's existing cutouts, and machined the main connector opening on a mill.</p>
+        </div>
+      </div>
+      <div class="figs">
+        <figure><img src="acdc_final_wiring.png" width="1612" height="1202" alt="Final wiring configuration of the coil" loading="lazy" decoding="async"><figcaption>Final wiring configuration</figcaption></figure>
+        <figure><img src="acdc_cad.png" width="1519" height="918" alt="CAD model of the connector mount" loading="lazy" decoding="async"><figcaption>CAD model of the connector mount</figcaption></figure>
+      </div>
+
+      <div class="p-section">
+        <h2>Strain relief</h2>
+        <div>
+          <p>The old cable end was loose and easy to damage, so I designed a 3D-printed cable housing in Onshape. It has three symmetrical sections with a slot for each wire, so the cable goes in the same way every time, and a ridge at the end that clamps the cable and stops it pulling loose.</p>
+        </div>
+      </div>
+      <div class="figs">
+        <figure><img src="five_pin_connector_1.JPG" width="1542" height="2048" alt="Five-pin connector assembly" loading="lazy" decoding="async"><figcaption>Five-pin connector assembly</figcaption></figure>
+        <figure><img src="five_pin_CAD.png" width="1266" height="927" alt="CAD model of the cable housing" loading="lazy" decoding="async"><figcaption>CAD model of the cable housing</figcaption></figure>
+      </div>
+
+      <div class="p-section">
+        <h2>Coil-switching board</h2>
+        <div>
+          <p>I reworked an existing KiCad PCB to use an 8-wire ribbon cable, so researchers can switch between two coils with different wiring without rewiring the system. I sourced and checked parts through Digi-Key and Mouser, soldered the board, and integrated it into the shim amplifier. It now gives the team fast coil switching and a smoother workflow.</p>
+        </div>
+      </div>
+      <div class="figs">
+        <figure><img src="kicad_odu_connector.png" width="1429" height="1073" alt="KiCad PCB design" loading="lazy" decoding="async"><figcaption>KiCad PCB design</figcaption></figure>
+        <figure><img src="odu_board.JPG" width="1542" height="2048" alt="Assembled PCB with ODU connector" loading="lazy" decoding="async"><figcaption>Assembled PCB with ODU connector</figcaption></figure>
+      </div>
+
+      <div class="p-section">
+        <h2>Skills</h2>
+        <p>Onshape CAD, design for 3D printing, KiCad PCB design, soldering, mill machining, system integration</p>
+      </div>
+    </article>
+
+    <article class="project wrap" id="wifi-robot" hidden>
+      <a class="back" href="#projects">Back to projects</a>
+      <h1 tabindex="-1">Wi-Fi controlled cleaning robot</h1>
+      <p class="p-meta">Student project, Northeastern University, 2024</p>
+
+      <div class="p-section">
+        <h2>What it does</h2>
+        <div>
+          <p>A mobile robot with an arm that you drive from any phone or laptop. The Raspberry Pi Pico creates its own password-protected Wi-Fi network and hosts the control website itself, so it needs no internet connection or outside server.</p>
+        </div>
+      </div>
+      <div class="figs">
+        <figure><img src="robot_final.PNG" width="1200" height="941" alt="The completed Wi-Fi controlled robot" loading="lazy" decoding="async"><figcaption>The completed robot</figcaption></figure>
+        <figure><img src="robot_body_cad.PNG" width="1575" height="1046" alt="CAD model of the robot body" loading="lazy" decoding="async"><figcaption>CAD of the robot body</figcaption></figure>
+      </div>
+
+      <div class="p-section">
+        <h2>How I built it</h2>
+        <div>
+          <p>I wrote the MicroPython that serves the site, then built an HTML and JavaScript control panel for driving and arm movement. Through testing, I refined the controls until inputs were responsive, consistent, and easy to use.</p>
+        </div>
+      </div>
+      <div class="figs">
+        <figure><img src="wifi_pico.png" width="1498" height="1055" alt="Diagram of the Wi-Fi connection to the Raspberry Pi Pico" loading="lazy" decoding="async"><figcaption>Wi-Fi connection to the Raspberry Pi Pico</figcaption></figure>
+        <figure><img src="robot_menu.PNG" width="1600" height="910" alt="Near-final control panel for the robot" loading="lazy" decoding="async"><figcaption>Near-final control panel</figcaption></figure>
+      </div>
+
+      <div class="p-section">
+        <h2>Skills</h2>
+        <p>MicroPython, HTML and JavaScript, wireless communication, iterative design</p>
+      </div>
+    </article>
   </main>
 
   <footer class="foot wrap">
@@ -609,42 +704,62 @@
 
   <script>
     (function () {
-      // Flip braille dots on tap or click
-      var cells = document.querySelector('.cells');
-      if (cells) {
-        cells.addEventListener('click', function (e) {
-          var dot = e.target.closest('.dot');
-          if (!dot) return;
-          cells.classList.remove('intro');
-          dot.dataset.on = dot.dataset.on === 'true' ? 'false' : 'true';
-        });
-        setTimeout(function () { cells.classList.remove('intro'); }, 2500);
-      }
+      var home = document.getElementById('home');
+      var projects = [].slice.call(document.querySelectorAll('.project'));
+      var baseTitle = document.title;
 
-      // Hide any figure whose image file hasn't been added yet
-      function drop(img) {
-        var fig = img.closest('figure');
-        var media = img.closest('.media');
-        if (fig) fig.remove();
-        if (media && !media.querySelector('figure')) media.remove();
-      }
-      document.querySelectorAll('.media img').forEach(function (img) {
-        if (img.complete && img.naturalWidth === 0) drop(img);
-        else img.addEventListener('error', function () { drop(img); });
-      });
+      // Show the home page or one project, based on the address (#unibots, #projects, and so on)
+      function route() {
+        var id = decodeURIComponent(location.hash.slice(1));
+        var target = id ? document.getElementById(id) : null;
+        var isProject = !!(target && target.classList.contains('project'));
 
-      // Open a project when its link (like #braille) is used
-      function openFromHash() {
-        var id = location.hash.slice(1);
-        if (!id) return;
-        var el = document.getElementById(id);
-        if (el && el.tagName === 'DETAILS') {
-          el.open = true;
-          el.scrollIntoView();
+        projects.forEach(function (p) { p.hidden = !(isProject && p === target); });
+        home.hidden = isProject;
+
+        if (isProject) {
+          var h1 = target.querySelector('h1');
+          document.title = h1.textContent + ' | Daniel Brightman';
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          h1.focus({ preventScroll: true });
+        } else {
+          document.title = baseTitle;
+          if (target) target.scrollIntoView();
+          else window.scrollTo({ top: 0, behavior: 'instant' });
         }
       }
-      openFromHash();
-      window.addEventListener('hashchange', openFromHash);
+      route();
+      window.addEventListener('hashchange', route);
+
+      // Project filters
+      var bar = document.querySelector('.filters');
+      bar.hidden = false;
+      bar.addEventListener('click', function (e) {
+        var btn = e.target.closest('button');
+        if (!btn) return;
+        var cat = btn.dataset.cat;
+        [].forEach.call(bar.querySelectorAll('button'), function (b) {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        [].forEach.call(document.querySelectorAll('.grid > li'), function (li) {
+          li.hidden = cat !== 'all' && li.dataset.cat !== cat;
+        });
+      });
+
+      // If a picture file is missing: show a quiet placeholder on the card, hide it on the project page
+      function missing(img) {
+        var thumb = img.closest('.thumb');
+        if (thumb) { thumb.classList.add('no-img'); img.remove(); return; }
+        var fig = img.closest('figure');
+        if (!fig) return;
+        var group = fig.parentNode;
+        fig.remove();
+        if (group && group.classList.contains('figs') && !group.querySelector('figure')) group.remove();
+      }
+      [].forEach.call(document.querySelectorAll('img'), function (img) {
+        if (img.complete && img.naturalWidth === 0) missing(img);
+        else img.addEventListener('error', function () { missing(img); });
+      });
     })();
   </script>
 </body>
